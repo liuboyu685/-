@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 旅行抽抽乐</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 头部 -->
+    <header class="header-profile">
+      <div class="avatar">
+        <span>🐕</span>
+      </div>
+      <h1 class="username">旅行者</h1>
+      <p class="user-hint">每一次旅行都是新的开始</p>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main">
+      <!-- 统计信息 -->
+      <section class="stats-container">
+        <div class="stat-item">
+          <div class="stat-icon">📍</div>
+          <div class="stat-value" id="statCities">0</div>
+          <div class="stat-label">去过的城市</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">📖</div>
+          <div class="stat-value" id="statRecords">0</div>
+          <div class="stat-label">旅行记录</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">📅</div>
+          <div class="stat-value" id="statDays">0</div>
+          <div class="stat-label">旅行天数</div>
+        </div>
+      </section>
+
+      <!-- 旅行足迹 -->
+      <section class="card">
+        <h2>🗺️ 旅行足迹</h2>
+        <div id="visitedProvinces" class="visited-grid">
+          <!-- 动态加载 -->
+        </div>
+        <p class="section-hint">已访问 <strong id="provinceCount">0</strong> 个省份</p>
+      </section>
+
+      <!-- 功能菜单 -->
+      <section class="card">
+        <h2>⚙️ 设置</h2>
+        <div class="menu-list">
+          <div class="menu-item" onclick="exportData()">
+            <div class="menu-left">
+              <div class="menu-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">📥</div>
+              <div class="menu-info">
+                <div class="menu-title">导出数据</div>
+                <div class="menu-subtitle">备份旅行记录到 JSON 文件</div>
+              </div>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+          
+          <div class="menu-item" onclick="importData()">
+            <div class="menu-left">
+              <div class="menu-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">📤</div>
+              <div class="menu-info">
+                <div class="menu-title">导入数据</div>
+                <div class="menu-subtitle">从 JSON 文件恢复记录</div>
+              </div>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+          
+          <div class="menu-item" onclick="clearCache()">
+            <div class="menu-left">
+              <div class="menu-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">🧹</div>
+              <div class="menu-info">
+                <div class="menu-title">清除缓存</div>
+                <div class="menu-subtitle">清理本地缓存数据</div>
+              </div>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+          
+          <div class="menu-item" onclick="showQRCode()">
+            <div class="menu-left">
+              <div class="menu-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">📱</div>
+              <div class="menu-info">
+                <div class="menu-title">手机访问</div>
+                <div class="menu-subtitle">扫描二维码手机访问</div>
+              </div>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 快捷功能 -->
+      <section class="card">
+        <h2>⚡ 快捷功能</h2>
+        <div class="quick-actions">
+          <div class="quick-action" onclick="window.location.href='index.html'">
+            <div class="quick-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">🎯</div>
+            <div class="quick-label">抽目的地</div>
+          </div>
+          <div class="quick-action" onclick="window.location.href='record.html'">
+            <div class="quick-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">📖</div>
+            <div class="quick-label">旅行记录</div>
+          </div>
+          <div class="quick-action" onclick="shareApp()">
+            <div class="quick-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">🔗</div>
+            <div class="quick-label">分享应用</div>
+          </div>
+          <div class="quick-action" onclick="exportData()">
+            <div class="quick-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">💾</div>
+            <div class="quick-label">备份</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 关于应用 -->
+      <section class="card">
+        <h2>📱 关于应用</h2>
+        <div class="about-list">
+          <div class="about-item">
+            <span class="about-label">应用名称</span>
+            <span class="about-value">旅行抽抽乐</span>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-item">
+            <span class="about-label">版本</span>
+            <span class="about-value">2.0.0</span>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-item">
+            <span class="about-label">城市数据库</span>
+            <span class="about-value">340+ 城市</span>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-item">
+            <span class="about-label">开发团队</span>
+            <span class="about-value">柴柴工作室</span>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-item">
+            <span class="about-label">技术支持</span>
+            <span class="about-value">HTML5 + CSS3 + JavaScript</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 清除数据按钮 -->
+      <button class="logout-button" onclick="clearAllData()">
+        <span>🗑️</span>
+        <span>清除所有数据</span>
+      </button>
+
+      <div style="height: 40px;"></div>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">抽目的地</span>
+      </a>
+      <a href="record.html" class="nav-item">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">旅行记录</span>
+      </a>
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">我的</span>
+      </a>
+    </nav>
+
+    <!-- 二维码弹窗 -->
+    <div id="qrModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📱 手机访问</h2>
+          <button class="close-btn" onclick="closeQRModal()">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="qr-container">
+            <div id="qrcode" class="qrcode"></div>
+            <p class="qr-hint">扫描二维码用手机访问</p>
+            <p class="qr-url" id="qrUrl"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 隐藏的文件输入 -->
+    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="handleImport(event)" />
+  </div>
+
+  <!-- QRCode.js -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

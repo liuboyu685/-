@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地图测试</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      width: 100%;
+      height: 500px;
+      border: 2px solid #4A90D9;
+      border-radius: 12px;
+    }
+    .info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f0f0f0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗺️ 地图测试页面</h1>
+  
+  <div id="map"></div>
+  
+  <div class="info">
+    <h3>测试状态：</h3>
+    <p id="status">正在加载地图...</p>
+    <p id="markerStatus">标记：0</p>
+  </div>
+  
+  <!-- Leaflet JS -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    console.log('开始加载地图...');
+    document.getElementById('status').textContent = '正在加载地图...';
+    
+    // 延迟初始化
+    setTimeout(function() {
+      try {
+        // 创建地图
+        const map = L.map('map').setView([35.8617, 104.1954], 4);
+        console.log('地图创建成功');
+        document.getElementById('status').textContent = '✅ 地图创建成功';
+        
+        // 添加图层
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        console.log('图层加载成功');
+        document.getElementById('status').textContent = '✅ 图层加载成功';
+        
+        // 添加测试标记
+        let markerCount = 0;
+        const markers = [];
+        const testCities = ['北京', '上海', '广州', '成都', '西安'];
+        
+        testCities.forEach(function(cityName) {
+          const city = CITIES_DATABASE[cityName];
+          if (city) {
+            const marker = L.marker([city.latitude, city.longitude]).addTo(map);
+            marker.bindPopup(`<b>${cityName}</b><br>${city.description}`);
+            markers.push(marker);
+            markerCount++;
+            console.log('添加标记:', cityName);
+          }
+        });
+        
+        document.getElementById('markerStatus').textContent = `标记：${markerCount}`;
+        document.getElementById('status').textContent = `✅ 地图加载完成，已添加 ${markerCount} 个标记`;
+        
+        // 适配视图
+        if (markerCount > 0) {
+          const group = L.featureGroup(markers);
+          map.fitBounds(group.getBounds(), { padding: [50, 50] });
+        }
+        
+      } catch (error) {
+        console.error('地图加载失败:', error);
+        document.getElementById('status').textContent = '❌ 地图加载失败：' + error.message;
+      }
+    }, 500);
+  </script>
+</body>
+</html>

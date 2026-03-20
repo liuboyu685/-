@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>天柴游记 - 旅行决策助手</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/decision.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="app">
+    <!-- 头部 -->
+    <header class="header">
+      <h1>🐕 天柴游记</h1>
+      <p class="subtitle">旅行决策助手 · 让选择更简单</p>
+    </header>
+
+    <!-- 功能导航 -->
+    <nav class="feature-nav">
+      <div class="feature-tab active" data-tab="travel">
+        <span class="feature-icon">🎯</span>
+        <span class="feature-label">抽目的地</span>
+      </div>
+      <div class="feature-tab" data-tab="dice">
+        <span class="feature-icon">🎲</span>
+        <span class="feature-label">掷骰子</span>
+      </div>
+      <div class="feature-tab" data-tab="rps">
+        <span class="feature-icon">✌️</span>
+        <span class="feature-label">猜拳</span>
+      </div>
+      <div class="feature-tab" data-tab="coin">
+        <span class="feature-icon">🪙</span>
+        <span class="feature-label">掷硬币</span>
+      </div>
+      <div class="feature-tab" data-tab="wheel">
+        <span class="feature-icon">🎡</span>
+        <span class="feature-label">转盘</span>
+      </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 旅行目的地抽取 -->
+      <section class="feature-section active" id="travel-section">
+        <!-- 所在地选择 -->
+        <section class="card">
+          <h2>📍 您的所在地</h2>
+          <div class="location-selector">
+            <div class="selector-group">
+              <label>大区</label>
+              <select id="regionSelect" class="selector" onchange="onRegionChange()">
+                <option value="">选择大区</option>
+              </select>
+            </div>
+            <div class="selector-group">
+              <label>省份</label>
+              <select id="provinceSelect" class="selector" onchange="onProvinceChange()" disabled>
+                <option value="">选择省份</option>
+              </select>
+            </div>
+            <div class="selector-group">
+              <label>城市</label>
+              <select id="citySelect" class="selector" onchange="onCityChange()" disabled>
+                <option value="">选择城市</option>
+              </select>
+            </div>
+            <div class="selector-group">
+              <label>区县（可选）</label>
+              <select id="districtSelect" class="selector" onchange="onDistrictChange()" disabled>
+                <option value="">选择区县</option>
+              </select>
+            </div>
+          </div>
+          <div class="quick-locations">
+            <p class="section-label">🔥 热门城市</p>
+            <div class="location-tags">
+              <span class="location-tag" onclick="selectLocation('北京')">北京</span>
+              <span class="location-tag" onclick="selectLocation('上海')">上海</span>
+              <span class="location-tag" onclick="selectLocation('广州')">广州</span>
+              <span class="location-tag" onclick="selectLocation('成都')">成都</span>
+              <span class="location-tag" onclick="selectLocation('杭州')">杭州</span>
+              <span class="location-tag" onclick="selectLocation('西安')">西安</span>
+              <span class="location-tag" onclick="selectLocation('重庆')">重庆</span>
+              <span class="location-tag" onclick="selectLocation('南京')">南京</span>
+            </div>
+          </div>
+          <div class="input-container" style="margin-top: 16px;">
+            <input type="text" id="manualInput" class="input" placeholder="或直接输入城市名" autocomplete="off" />
+            <div id="autocomplete" class="autocomplete"></div>
+          </div>
+        </section>
+
+        <!-- 假期类型 -->
+        <section class="card">
+          <h2>📅 假期类型</h2>
+          <div class="holiday-grid">
+            <div class="holiday-option selected" data-type="weekend" data-days="2">
+              <span class="icon">📅</span>
+              <span class="label">周末</span>
+              <span class="days">1-2 天</span>
+            </div>
+            <div class="holiday-option" data-type="short" data-days="3">
+              <span class="icon">⏰</span>
+              <span class="label">短假期</span>
+              <span class="days">3 天</span>
+            </div>
+            <div class="holiday-option" data-type="long" data-days="5">
+              <span class="icon">✈️</span>
+              <span class="label">长假期</span>
+              <span class="days">5-7 天</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 多人模式 -->
+        <section class="card">
+          <div class="row">
+            <h2>👥 多人同行</h2>
+            <label class="switch">
+              <input type="checkbox" id="multiPlayerToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div id="friendLocationsContainer" class="friend-locations" style="display: none;">
+            <div class="friend-tags" id="friendTags"></div>
+            <input type="text" id="friendLocationInput" class="input" placeholder="输入好友所在地，按回车添加" />
+          </div>
+        </section>
+
+        <!-- 意向地区 -->
+        <section class="card" id="preferredRegionsCard" style="display: none;">
+          <h2>🎯 意向地区（可选，最多 3 个）</h2>
+          <div class="region-grid" id="regionGrid">
+            <span class="region-chip" data-region="北京">北京</span>
+            <span class="region-chip" data-region="上海">上海</span>
+            <span class="region-chip" data-region="广州">广州</span>
+            <span class="region-chip" data-region="成都">成都</span>
+            <span class="region-chip" data-region="杭州">杭州</span>
+            <span class="region-chip" data-region="西安">西安</span>
+            <span class="region-chip" data-region="厦门">厦门</span>
+            <span class="region-chip" data-region="云南">云南</span>
+            <span class="region-chip" data-region="海南">海南</span>
+            <span class="region-chip" data-region="西藏">西藏</span>
+            <span class="region-chip" data-region="新疆">新疆</span>
+            <span class="region-chip" data-region="青海">青海</span>
+            <span class="region-chip" data-region="甘肃">甘肃</span>
+            <span class="region-chip" data-region="广西">广西</span>
+            <span class="region-chip" data-region="湖南">湖南</span>
+            <span class="region-chip" data-region="四川">四川</span>
+          </div>
+        </section>
+
+        <!-- 抽取按钮 -->
+        <section class="card">
+          <button id="drawButton" class="draw-button">
+            <span class="button-icon">🎲</span>
+            <span>开始抽取</span>
+          </button>
+          <div id="drawingLoader" class="loader" style="display: none;">
+            <div class="spinner"></div>
+            <p>正在智能匹配目的地...</p>
+          </div>
+        </section>
+
+        <!-- 结果展示 -->
+        <section id="resultCard" class="card result-card" style="display: none;">
+          <div class="result-header">
+            <h2>🎉 抽取结果</h2>
+            <div class="result-actions">
+              <button id="redrawButton" class="btn btn-outline">🔄 重新抽取</button>
+              <button id="confirmButton" class="btn btn-primary">✅ 确认</button>
+            </div>
+          </div>
+          <div class="result-content">
+            <h1 id="resultDestination" class="destination-name"></h1>
+            <p id="resultDescription" class="destination-desc"></p>
+            <div class="section">
+              <h3>🏛️ 推荐景点</h3>
+              <div id="resultAttractions" class="attractions-list"></div>
+            </div>
+            <div class="section">
+              <h3>🚗 交通建议</h3>
+              <p id="resultTransport" class="info-text"></p>
+            </div>
+            <div class="section">
+              <h3>🏨 住宿推荐</h3>
+              <p id="resultAccommodation" class="info-text"></p>
+            </div>
+            <div class="section" id="itinerarySection">
+              <h3>📋 行程建议</h3>
+              <div id="resultItinerary" class="itinerary-list"></div>
+            </div>
+            <div class="section">
+              <h3>🍜 美食推荐</h3>
+              <p id="resultFood" class="info-text"></p>
+            </div>
+            <div class="section">
+              <h3>💰 预算估算</h3>
+              <p id="resultBudget" class="info-text"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 掷骰子 -->
+      <section class="feature-section" id="dice-section">
+        <section class="card decision-card">
+          <h2>🎲 掷骰子</h2>
+          <div class="dice-container">
+            <div class="dice" id="dice">
+              <div class="dice-face">
+                <div class="dot dot-1"></div>
+              </div>
+            </div>
+          </div>
+          <div class="dice-controls">
+            <div class="dice-selector">
+              <label>骰子数量：</label>
+              <select id="diceCount" class="selector">
+                <option value="1">1 个</option>
+                <option value="2">2 个</option>
+                <option value="3">3 个</option>
+                <option value="4">4 个</option>
+                <option value="5">5 个</option>
+                <option value="6">6 个</option>
+              </select>
+            </div>
+            <button class="decision-btn" onclick="rollDice()">
+              <span>🎲</span> 掷骰子
+            </button>
+          </div>
+          <div id="diceResult" class="decision-result"></div>
+        </section>
+      </section>
+
+      <!-- 石头剪刀布 -->
+      <section class="feature-section" id="rps-section">
+        <section class="card decision-card">
+          <h2>✌️ 石头剪刀布</h2>
+          <div class="rps-container">
+            <div class="rps-player">
+              <div class="rps-hand" id="playerHand">✊</div>
+              <p id="player1Label">玩家 1</p>
+            </div>
+            <div class="rps-vs">VS</div>
+            <div class="rps-player">
+              <div class="rps-hand" id="computerHand">✊</div>
+              <p id="player2Label">玩家 2</p>
+            </div>
+          </div>
+          <div class="rps-mode-toggle" style="margin: 20px 0;">
+            <button class="mode-btn active" onclick="setRPSMode('single')">🤖 单人模式</button>
+            <button class="mode-btn" onclick="setRPSMode('double')">👥 双人模式</button>
+          </div>
+          <div class="rps-controls">
+            <button class="rps-btn" onclick="playRPS('rock')">✊ 石头</button>
+            <button class="rps-btn" onclick="playRPS('scissors')">✌️ 剪刀</button>
+            <button class="rps-btn" onclick="playRPS('paper')">🖐️ 布</button>
+          </div>
+          <div id="rpsResult" class="decision-result">
+            <div class="rps-score">
+              <div style="font-size: 16px; margin-bottom: 12px;">
+                <span>👤 玩家 1：<strong id="p1Score">0</strong></span>
+                <span style="margin: 0 20px;">|</span>
+                <span>👤 玩家 2：<strong id="p2Score">0</strong></span>
+              </div>
+              <div style="font-size: 14px; color: var(--text-secondary);">
+                第 <strong id="rpsRound">1</strong> 局
+              </div>
+            </div>
+            <div id="rpsMessage" style="margin-top: 16px; font-size: 20px; font-weight: 700;">选择你的出拳！</div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 掷硬币 -->
+      <section class="feature-section" id="coin-section">
+        <section class="card decision-card">
+          <h2>🪙 掷硬币</h2>
+          <div class="coin-container">
+            <div class="coin" id="coin">
+              <div class="coin-side coin-front">正</div>
+              <div class="coin-side coin-back">反</div>
+            </div>
+          </div>
+          <div class="coin-controls">
+            <button class="decision-btn" onclick="flipCoin()">
+              <span>🪙</span> 掷硬币
+            </button>
+          </div>
+          <div id="coinResult" class="decision-result"></div>
+        </section>
+      </section>
+
+      <!-- 转盘 -->
+      <section class="feature-section" id="wheel-section">
+        <section class="card decision-card">
+          <h2>🎡 自定义转盘</h2>
+          <div class="wheel-container">
+            <canvas id="wheelCanvas" width="300" height="300"></canvas>
+            <div class="wheel-pointer"></div>
+          </div>
+          <div class="wheel-controls">
+            <button class="decision-btn" onclick="spinWheel()">
+              <span>🎡</span> 开始旋转
+            </button>
+          </div>
+          <div class="wheel-options">
+            <label>选项（每行一个）：</label>
+            <textarea id="wheelOptions" class="wheel-textarea" rows="5" placeholder="选项 1&#10;选项 2&#10;选项 3&#10;选项 4&#10;选项 5">吃饭&#10;看电影&#10;逛街&#10;运动&#10;休息</textarea>
+            <button class="btn btn-outline" onclick="updateWheel()">更新转盘</button>
+          </div>
+          <div id="wheelResult" class="decision-result"></div>
+        </section>
+      </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">决策</span>
+      </a>
+      <a href="record.html" class="nav-item">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">记录</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">我的</span>
+      </a>
+    </nav>
+
+    <!-- 庆祝画布 -->
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+
+  <script src="js/regions.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/decision.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.travelapp.random" version="3.1.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>天柴游记</name>
+    <description>旅行决策助手 - 掷骰子、石头剪刀布、掷硬币、转盘</description>
+    <author email="support@travelapp.com" href="https://travelapp.com">
+        柴柴工作室
+    </author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-intent href="tel:*" />
+    <allow-intent href="sms:*" />
+    <allow-intent href="mailto:*" />
+    <allow-intent href="geo:*" />
+    
+    <platform name="android">
+        <allow-intent href="market:*" />
+        <preference name="AndroidLaunchMode" value="singleTop" />
+        <preference name="Fullscreen" value="false" />
+        <preference name="BackgroundColor" value="#6366f1" />
+        <preference name="KeepRunning" value="true" />
+        <preference name="ShowTitle" value="false" />
+        <preference name="Orientation" value="portrait" />
+        <preference name="android-minSdkVersion" value="22" />
+        <preference name="android-targetSdkVersion" value="36" />
+    </platform>
+    
+    <preference name="Orientation" value="portrait" />
+    <preference name="Fullscreen" value="false" />
+    <preference name="BackgroundColor" value="#6366f1" />
+</widget>

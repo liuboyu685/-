@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服务器信息 - 旅行抽抽乐</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .info-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .info-card h2 {
+      font-size: 24px;
+      color: #1e293b;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    
+    .info-label {
+      color: #64748b;
+      font-weight: 500;
+    }
+    
+    .info-value {
+      color: #1e293b;
+      font-weight: 600;
+    }
+    
+    .qr-section {
+      text-align: center;
+      padding: 30px;
+      background: rgba(99, 102, 241, 0.05);
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+    
+    #qrcode {
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+    }
+    
+    .access-url {
+      font-size: 16px;
+      color: #667eea;
+      font-weight: 600;
+      word-break: break-all;
+      padding: 16px;
+      background: rgba(99, 102, 241, 0.1);
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    
+    .tips {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    
+    .tips h3 {
+      font-size: 18px;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+    
+    .tips ul {
+      margin-left: 20px;
+      color: #64748b;
+      line-height: 2;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .status-online {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 10px 10px 0;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #ec4899);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.8);
+      border: 2px solid #667eea;
+      color: #667eea;
+    }
+    
+    .btn-secondary:hover {
+      background: #667eea;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🌐 服务器信息</h1>
+      <p class="subtitle">远程访问配置指南</p>
+    </header>
+
+    <main class="main">
+      <!-- 服务器状态 -->
+      <section class="info-card">
+        <h2>📊 服务器状态</h2>
+        <div class="info-item">
+          <span class="info-label">服务状态</span>
+          <span class="status-badge status-online">✅ 运行中</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">服务地址</span>
+          <span class="info-value" id="serverAddress">检测中...</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">端口</span>
+          <span class="info-value" id="serverPort">8080</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">协议</span>
+          <span class="info-value" id="serverProtocol">HTTP</span>
+        </div>
+      </section>
+
+      <!-- 本地访问 -->
+      <section class="info-card">
+        <h2>🏠 本地访问</h2>
+        <div class="access-url" id="localUrl">http://localhost:8080</div>
+        <p style="color: #64748b; font-size: 14px;">
+          💡 在当前设备上直接使用上述地址访问
+        </p>
+        <div style="margin-top: 20px;">
+          <button class="btn btn-primary" onclick="window.open('http://localhost:8080', '_blank')">
+            🚀 打开应用
+          </button>
+        </div>
+      </section>
+
+      <!-- 远程访问 -->
+      <section class="info-card">
+        <h2>📱 远程访问（同一 WiFi）</h2>
+        <div class="access-url" id="networkUrl">获取中...</div>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
+          💡 手机和电脑需连接同一 WiFi 网络
+        </p>
+        
+        <div class="qr-section">
+          <h3 style="color: #1e293b; margin-bottom: 10px;">📷 扫码访问</h3>
+          <div id="qrcode"></div>
+          <p style="color: #64748b; font-size: 14px;">使用手机浏览器扫描二维码</p>
+        </div>
+
+        <div class="tips">
+          <h3>🔧 远程访问说明</h3>
+          <ul>
+            <li>确保手机和电脑连接<strong>同一 WiFi 网络</strong></li>
+            <li>如果无法访问，检查电脑防火墙设置</li>
+            <li>Windows 防火墙需允许 Python 或 8080 端口</li>
+            <li>某些网络可能禁止设备间通信</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 功能入口 -->
+      <section class="info-card">
+        <h2>🎯 快速入口</h2>
+        <button class="btn btn-primary" onclick="window.location.href='index.html'">
+          🎯 抽目的地
+        </button>
+        <button class="btn btn-primary" onclick="window.location.href='record.html'">
+          📖 旅行记录
+        </button>
+        <button class="btn btn-primary" onclick="window.location.href='profile.html'">
+          👤 个人中心
+        </button>
+        <button class="btn btn-secondary" onclick="window.location.href='test-map.html'">
+          🗺️ 地图测试
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script>
+    // 获取网络信息
+    function getNetworkInfo() {
+      const protocol = window.location.protocol;
+      const hostname = window.location.hostname;
+      const port = window.location.port || '80';
+      
+      // 本地地址
+      const localUrl = `http://localhost:${port}`;
+      document.getElementById('localUrl').textContent = localUrl;
+      
+      // 服务器地址
+      document.getElementById('serverAddress').textContent = hostname === 'localhost' ? '本地服务器' : hostname;
+      document.getElementById('serverPort').textContent = port;
+      document.getElementById('serverProtocol').textContent = protocol.replace(':', '').toUpperCase();
+      
+      // 获取局域网 IP（需要用户手动查看）
+      let networkUrl = localUrl;
+      
+      // 尝试获取局域网 IP
+      fetch('https://api.ipify.org?format=json')
+        .then(response => response.json())
+        .then(data => {
+          console.log('公网 IP:', data.ip);
+        })
+        .catch(error => {
+          console.log('无法获取公网 IP');
+        });
+      
+      // 显示网络访问提示
+      const hint = `
+        <div style="margin-top: 15px; padding: 15px; background: rgba(99, 102, 241, 0.05); border-radius: 12px;">
+          <p style="color: #64748b; font-size: 14px; margin: 0;">
+            🔍 <strong>查看本机 IP 地址：</strong><br><br>
+            Windows: 打开命令提示符，输入 <code style="background: rgba(0,0,0,0.05); padding: 2px 8px; border-radius: 4px;">ipconfig</code><br>
+            找到 "IPv4 地址"，例如 192.168.1.100<br><br>
+            然后访问：<code style="background: rgba(99, 102, 241, 0.1); padding: 2px 8px; border-radius: 4px; color: #667eea;">http://你的 IP:${port}</code>
+          </p>
+        </div>
+      `;
+      
+      document.querySelector('.qr-section').insertAdjacentHTML('afterend', hint);
+      
+      // 生成二维码
+      QRCode.toCanvas(document.getElementById('qrcode'), localUrl, {
+        width: 200,
+        margin: 2,
+        color: {
+          dark: '#6366f1',
+          light: '#ffffff'
+        }
+      }, function(error) {
+        if (error) {
+          console.error('生成二维码失败:', error);
+          document.getElementById('qrcode').innerHTML = '<p>二维码生成失败</p>';
+        }
+      });
+    }
+    
+    // 页面加载时获取信息
+    document.addEventListener('DOMContentLoaded', getNetworkInfo);
+  </script>
+</body>
+</html>

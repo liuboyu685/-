@@ -1,0 +1,21 @@
+{
+  "name": "天柴游记",
+  "type": "custom",
+  "id": "travel-app-random",
+  "app_id": "",
+  "url": "http://localhost:8080",
+  "root": "www",
+  "integrations": {},
+  "hooks": {
+    "build:before": "npm run build"
+  },
+  "build": {
+    "android": {
+      "releaseType": "release",
+      "keystore": "",
+      "keystoreAlias": "",
+      "keystorePassword": "",
+      "keyPassword": ""
+    }
+  }
+}

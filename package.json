@@ -1,0 +1,33 @@
+{
+  "name": "天柴游记",
+  "version": "3.1.0",
+  "description": "旅行决策助手 - 掷骰子、石头剪刀布、掷硬币、转盘",
+  "author": "柴柴工作室",
+  "license": "MIT",
+  "scripts": {
+    "build": "echo 'Building...'",
+    "start": "echo 'Starting...'",
+    "test": "echo 'Testing...'"
+  },
+  "dependencies": {
+    "cordova": "^11.0.0",
+    "cordova-android": "^10.1.2"
+  },
+  "devDependencies": {
+    "@ionic/cli": "^6.20.0"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {}
+  },
+  "keywords": [
+    "travel",
+    "decision",
+    "dice",
+    "game",
+    "cordova",
+    "ionic"
+  ]
+}
